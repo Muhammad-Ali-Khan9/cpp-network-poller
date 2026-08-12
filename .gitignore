@@ -1,0 +1,10 @@
+/build/
+/out/
+/logs/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.exe
+*.pdb
+.vs/

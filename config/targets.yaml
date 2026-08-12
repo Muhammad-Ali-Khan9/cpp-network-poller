@@ -1,0 +1,71 @@
+targets:
+  - protocol: icmp
+    name: ping-dns
+    host: 8.8.8.8
+    port: 0
+    interval_ms: 5000
+    timeout_ms: 2000
+    retries: 2
+    failure_threshold: 3
+    max_latency_ms: 500
+  - protocol: dns
+    name: resolve-google
+    host: google.com
+    interval_ms: 5000
+    timeout_ms: 2000
+    retries: 2
+    failure_threshold: 3
+    max_latency_ms: 500
+  - protocol: udp
+    name: dns-udp
+    host: 8.8.8.8
+    port: 53
+    interval_ms: 5000
+    timeout_ms: 2000
+    retries: 2
+    failure_threshold: 3
+    max_latency_ms: 500
+    extra: example.com
+  - protocol: tcp
+    name: dns-tcp
+    host: 8.8.8.8
+    port: 53
+    interval_ms: 5000
+    timeout_ms: 2000
+    retries: 2
+    failure_threshold: 3
+    max_latency_ms: 500
+  - protocol: https
+    name: google
+    host: google.com
+    port: 443
+    interval_ms: 5000
+    timeout_ms: 4000
+    path: /
+    retries: 2
+    failure_threshold: 3
+    expected_status: 200
+    max_latency_ms: 2000
+    cert_min_days: 7
+  - protocol: tls
+    name: google-cert
+    host: google.com
+    port: 443
+    interval_ms: 15000
+    timeout_ms: 4000
+    path: /
+    retries: 1
+    failure_threshold: 2
+    max_latency_ms: 4000
+    cert_min_days: 14
+  - protocol: http
+    name: example
+    host: example.com
+    port: 80
+    interval_ms: 8000
+    timeout_ms: 4000
+    path: /
+    retries: 2
+    failure_threshold: 3
+    expected_status: 200
+    max_latency_ms: 1000
